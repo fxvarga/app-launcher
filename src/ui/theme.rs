@@ -30,3 +30,24 @@ pub const APP_NAME_FONT_SIZE: f32 = 14.0;
 // Selection colors
 pub const SELECTED_BG: (f32, f32, f32, f32) = (1.0, 1.0, 1.0, 0.18);
 pub const HOVER_BG: (f32, f32, f32, f32) = (1.0, 1.0, 1.0, 0.10);
+
+// Overlay styles
+pub const OVERLAY_BACKGROUND: (f32, f32, f32, f32) = (0.10, 0.10, 0.10, 0.95);
+pub const OVERLAY_RADIUS: f32 = 12.0;
+pub const OVERLAY_PADDING: u16 = 20;
+
+// Icon sizes for left panel
+pub const SIDEBAR_ICON_SIZE: f32 = 28.0;
+pub const SIDEBAR_ICON_GAP: f32 = 20.0;
+pub const SIDEBAR_ICON_PADDING_LEFT: f32 = 15.0;
+
+// Chat interface
+pub const CHAT_INPUT_HEIGHT: f32 = 100.0;
+pub const CHAT_MESSAGE_SPACING: u16 = 10;
+pub const CHAT_BUTTON_SIZE: u16 = 40;
+
+// Settings interface
+pub const SETTINGS_BUTTON_HEIGHT: f32 = 40.0;
+pub const SETTINGS_INPUT_HEIGHT: f32 = 36.0;
+pub const SETTINGS_SECTION_GAP: u16 = 16;
+pub const SETTINGS_CODE_FONT_SIZE: f32 = 24.0;

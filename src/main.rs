@@ -8,6 +8,7 @@
 // This prevents the console window from appearing
 #![windows_subsystem = "windows"]
 
+mod ai;
 mod app;
 mod discovery;
 mod ipc;
@@ -62,8 +63,9 @@ fn main() -> iced::Result {
 }
 
 /// Global IPC receiver (set once at startup)
-static IPC_RECEIVER: std::sync::OnceLock<std::sync::Mutex<Option<std::sync::mpsc::Receiver<ipc::IpcCommand>>>> =
-    std::sync::OnceLock::new();
+static IPC_RECEIVER: std::sync::OnceLock<
+    std::sync::Mutex<Option<std::sync::mpsc::Receiver<ipc::IpcCommand>>>,
+> = std::sync::OnceLock::new();
 
 /// Get the IPC receiver (called from subscription)
 pub fn take_ipc_receiver() -> Option<std::sync::mpsc::Receiver<ipc::IpcCommand>> {
@@ -79,9 +81,7 @@ fn single_instance_mutex() -> Option<MutexGuard> {
     use windows::Win32::Foundation::GetLastError;
     use windows::Win32::System::Threading::CreateMutexW;
 
-    let mutex_name: Vec<u16> = "Global\\AppLauncherMutex\0"
-        .encode_utf16()
-        .collect();
+    let mutex_name: Vec<u16> = "Global\\AppLauncherMutex\0".encode_utf16().collect();
 
     unsafe {
         let handle = CreateMutexW(None, true, PCWSTR(mutex_name.as_ptr())).ok()?;

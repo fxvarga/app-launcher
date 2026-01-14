@@ -60,6 +60,10 @@ strip = true
 [profile.dev]
 opt-level = 1
 
+[target.'cfg(windows)'.dependencies.keyring]
+version = "3"
+features = ["windows-native"]
+
 # Build as Windows GUI application (no console window)
 [[bin]]
 name = "al"
